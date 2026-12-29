@@ -10,7 +10,7 @@ export const profile = {
     company: "StringStack.ai",
     period: "2026 — Present",
   },
-  email: "manasi.sulebhavi@example.com", // TODO: replace with your professional email
+  email: "artistictints2@gmail.com",
   tagline: "Engineering mind. Developer heart.",
   intro:
     "I started in Automation & Robotics, building things that move in the real world. Today, I build software and AI-powered solutions — with the same curiosity, care, and hands-on mindset.",
@@ -19,7 +19,7 @@ export const profile = {
   ],
   socials: {
     linkedin: "https://www.linkedin.com/", // TODO: replace with your LinkedIn URL
-    github: "https://github.com/", // TODO: replace with your GitHub URL
+    github: "https://github.com/artistictints",
     instagram: "https://www.instagram.com/artistic_tints_2?fqnt=cGx2OWYwNG5yeW93",
   },
   resumeUrl: "/resume.pdf", // TODO: add your resume PDF to public/resume.pdf

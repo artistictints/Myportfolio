@@ -29,14 +29,14 @@
   color: var(--accent-light);
   padding: 8px 16px;
   border-radius: var(--radius-pill);
-  background: rgba(130, 230, 240, 0.07);
-  border: 1px solid rgba(130, 230, 240, 0.22);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
   transition: color var(--transition), background-color var(--transition), border-color var(--transition), transform var(--transition);
 }
 .text-link:hover {
-  color: #06242e;
-  background: var(--accent-light);
-  border-color: var(--accent-light);
+  color: var(--accent-light);
+  background: var(--accent-bg-hover);
+  border-color: var(--accent-border-strong);
   transform: translateY(-1px);
 }
 .text-link-arrow {
@@ -52,20 +52,20 @@
   gap: 16px;
 }
 .project-card {
-  border: 1px solid rgba(245, 250, 252, 0.09);
+  border: 1px solid var(--surface-border);
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--surface);
   overflow: hidden;
   transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 .project-card:hover {
-  border-color: rgba(130, 230, 240, 0.22);
-  background: rgba(255, 255, 255, 0.035);
+  border-color: var(--accent-border);
+  background: var(--surface-hover);
 }
 .project-card.is-open {
-  background: rgba(13, 52, 65, 0.35);
-  border-color: rgba(130, 230, 240, 0.26);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  background: var(--project-open-bg);
+  border-color: var(--accent-border-strong);
+  box-shadow: var(--card-shadow);
 }
 .project-card-top {
   width: 100%;
@@ -93,8 +93,8 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--accent-light);
-  background: rgba(130, 230, 240, 0.09);
-  border: 1px solid rgba(130, 230, 240, 0.18);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
   font-variant-numeric: tabular-nums;
 }
 .project-name {
@@ -133,14 +133,14 @@
   letter-spacing: 0.01em;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(130, 230, 240, 0.26);
+  border: 1px solid var(--accent-border);
   color: var(--accent-light);
-  background: rgba(56, 207, 220, 0.1);
+  background: var(--accent-bg);
 }
 .project-kind-professional-experience {
   color: var(--pop-soft);
-  border-color: rgba(255, 143, 122, 0.3);
-  background: rgba(255, 143, 122, 0.1);
+  border-color: var(--pop-border);
+  background: var(--pop-bg);
 }
 .project-cat-list {
   display: flex;
@@ -154,8 +154,8 @@
   font-size: 12px;
   font-weight: 500;
   color: var(--white-muted);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--chip-bg);
+  border: 1px solid var(--surface-border);
   padding: 5px 11px;
   border-radius: var(--radius-pill);
 }
@@ -173,15 +173,15 @@
   border-radius: var(--radius-pill);
   font-size: 12.5px;
   font-weight: 600;
-  color: #c8f7d8;
-  background: rgba(126, 230, 160, 0.1);
-  border: 1px solid rgba(126, 230, 160, 0.28);
+  color: var(--ok-ink);
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
 }
 .project-badge-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #7ee6a0;
+  background: var(--ok-dot);
   flex-shrink: 0;
 }
 
@@ -208,20 +208,20 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid rgba(245, 250, 252, 0.16);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--surface-border-hover);
+  background: var(--chip-bg);
   color: var(--white);
   transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition);
   flex-shrink: 0;
 }
 .project-card-top:hover .project-toggle-icon {
-  border-color: rgba(130, 230, 240, 0.5);
+  border-color: var(--accent-border-strong);
   color: var(--accent-light);
 }
 .project-toggle-icon.is-open {
   transform: rotate(45deg);
-  background: var(--accent-light);
-  border-color: var(--accent-light);
+  background: var(--grad-btn);
+  border-color: transparent;
   color: #042026;
 }
 
@@ -239,13 +239,13 @@
   gap: 28px;
   align-items: start;
   padding-top: 26px;
-  border-top: 1px solid rgba(245, 250, 252, 0.08);
+  border-top: 1px solid var(--line);
 }
 
 .project-media {
   width: 100%;
-  background: #06232d;
-  border: 1px solid rgba(245, 250, 252, 0.1);
+  background: var(--media-bg);
+  border: 1px solid var(--surface-border);
   border-radius: 18px;
   overflow: hidden;
   margin-bottom: 28px;
@@ -261,9 +261,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(circle at 85% 20%, rgba(130, 230, 240, 0.16), transparent 55%),
-    linear-gradient(135deg, rgba(14, 56, 70, 0.85), rgba(5, 24, 32, 0.95));
+  background: var(--media-cover-bg);
 }
 .project-media-orb {
   position: absolute;
@@ -296,8 +294,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(130, 230, 240, 0.1);
-  border: 1px solid rgba(130, 230, 240, 0.24);
+  background: var(--media-badge-bg);
+  border: 1px solid var(--accent-border);
   margin-bottom: 4px;
 }
 .project-media-icon-badge .project-tag-icon {
@@ -364,8 +362,8 @@
 }
 
 .project-meta-card {
-  background: rgba(4, 21, 28, 0.45);
-  border: 1px solid rgba(245, 250, 252, 0.09);
+  background: var(--meta-bg);
+  border: 1px solid var(--surface-border);
   border-radius: 20px;
   padding: 26px;
   display: flex;
@@ -376,7 +374,7 @@
 }
 .project-meta-item {
   padding-bottom: 22px;
-  border-bottom: 1px solid rgba(245, 250, 252, 0.08);
+  border-bottom: 1px solid var(--line);
 }
 .project-meta-item:last-child {
   padding-bottom: 0;
@@ -400,8 +398,8 @@
   padding: 7px 13px;
   border-radius: var(--radius-pill);
   color: var(--white);
-  background: rgba(130, 230, 240, 0.08);
-  border: 1px solid rgba(130, 230, 240, 0.2);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
 }
 
 .project-links {
