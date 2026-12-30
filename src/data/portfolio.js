@@ -1,3 +1,5 @@
+const asset = (file) => `${import.meta.env.BASE_URL}${file.replace(/^\//, '')}`;
+
 export const profile = {
   name: "Manasi Bhagyoday Sulebhavi",
   firstName: "Manasi",
@@ -22,8 +24,8 @@ export const profile = {
     github: "https://github.com/artistictints",
     instagram: "https://www.instagram.com/artistic_tints_2?fqnt=cGx2OWYwNG5yeW93",
   },
-  resumeUrl: "/resume.pdf", // TODO: add your resume PDF to public/resume.pdf
-  portrait: "/profile-source.jpeg",
+  resumeUrl: asset("resume.pdf"), // TODO: add your resume PDF to public/resume.pdf
+  portrait: asset("profile-source.jpeg"),
   portraitAlt: "Portrait of Manasi Bhagyoday Sulebhavi",
 };
 
@@ -114,7 +116,7 @@ export const projects = [
     ],
     technologies: ["React.js", "Java Spring Boot", "MySQL", "REST APIs"],
     impact: null, // Optional: add real outcomes to display a Results & impact block
-    image: "/projects/artistic-tints.png",
+    image: asset("projects/artistic-tints.png"),
     imageAlt: "Artistic Tints e-commerce storefront",
     repositories: [
       { label: "Artistic Tints Frontend", url: "https://github.com/artistictints/ArtisticTintsFrontend" },

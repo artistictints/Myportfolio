@@ -2,6 +2,8 @@
 
 Personal portfolio of **Manasi Bhagyoday Sulebhavi** — Software Developer & Automation and Robotics Engineer based in Hubballi, India.
 
+**Live site:** https://artistictints.github.io/Myportfolio/ — deployed automatically to GitHub Pages on every push to `main` via `.github/workflows/deploy.yml`.
+
 Built with **React 19**, **Vite**, and plain CSS. Clean Gen Z studio aesthetic with soft cyan/mint and coral accents, rounded bento cards, and a floating glass navigation bar.
 
 Includes **Light and Dark themes** (light by default) — switch anytime using the **Dark / Light** toggle in the navbar. Your choice is saved in `localStorage`.
