@@ -1,5 +1,6 @@
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import RecruiterStrip from './components/RecruiterStrip'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
@@ -10,6 +11,7 @@ import './App.css'
 import './sections.css'
 import './sections2.css'
 import './sections3.css'
+import './extras.css'
 
 function App() {
   return (
@@ -17,6 +19,7 @@ function App() {
       <Nav />
       <main id="main">
         <Hero />
+        <RecruiterStrip />
         <Skills />
         <Projects />
         <Experience />

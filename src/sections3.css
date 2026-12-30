@@ -400,9 +400,15 @@
 .contact-channels {
   margin-top: 32px;
 }
+.contact-email-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
 .contact-channel {
   display: inline-block;
-  margin-bottom: 8px;
   max-width: 100%;
 }
 .contact-channel-label {

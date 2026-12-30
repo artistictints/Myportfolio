@@ -6,14 +6,19 @@ Built with **React 19**, **Vite**, and plain CSS. Clean Gen Z studio aesthetic w
 
 Includes **Light and Dark themes** (light by default) — switch anytime using the **Dark / Light** toggle in the navbar. Your choice is saved in `localStorage`.
 
+Recruiter-friendly extras:
+- **Recruiter quick scan** — at-a-glance current role, focus, factual project/skill counts, one-click **Copy email**, and **Save as PDF** (print-optimized layout that expands all case studies and shows GitHub URLs)
+- **Project filter pills** — jump to All, AI & Software, Engineering, or Experience with live counts
+
 ## Sections
 
 - **Hero** — portrait, roles, current role at StringStack.ai, and availability badge
+- **Recruiter quick scan** — current role, focus, real project/skill counts, copy email, and Save as PDF
 - **Skills** — interactive category tabs (AI & Development, Languages & Frameworks, Database & Tools, Engineering)
-- **Projects & Real-World Experience** — expandable case-study cards covering Maint Assist (AI/RAG), Artistic Tints (full-stack e-commerce), Team Euros Racing (BAJA SAE India), Water Bottle Carrying Robot, and Toyota Kirloskar Motors (professional experience), with GitHub repository links
+- **Projects & Real-World Experience** — filter pills and expandable case-study cards covering Maint Assist (AI/RAG), Artistic Tints (full-stack e-commerce), Team Euros Racing (BAJA SAE India), Water Bottle Carrying Robot, and Toyota Kirloskar Motors (professional experience), with GitHub repository links
 - **Experience & Education** — work timeline and education cards
 - **Beyond Code** — Artistic Tints art studio and signature color palette
-- **Contact** — `mailto:` enquiry form (`artistictints2@gmail.com`), social links, and resume button
+- **Contact** — `mailto:` enquiry form (`artistictints2@gmail.com`), one-click Copy email, social links, and resume button
 - **Footer** — quick navigation and back-to-top
 
 ## Getting Started

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { profile } from '../data/portfolio'
 import { useReveal } from './useReveal'
+import CopyEmailButton from './CopyEmailButton'
 
 export default function Contact() {
   const ref = useRef(null)
@@ -45,10 +46,13 @@ export default function Contact() {
           </p>
 
           <div className="contact-channels reveal reveal-delay-3">
-            <a className="contact-channel" href={`mailto:${profile.email}`}>
-              <span className="contact-channel-label">Email</span>
-              <span className="contact-channel-value">{profile.email}</span>
-            </a>
+            <div className="contact-email-row">
+              <a className="contact-channel" href={`mailto:${profile.email}`}>
+                <span className="contact-channel-label">Email</span>
+                <span className="contact-channel-value">{profile.email}</span>
+              </a>
+              <CopyEmailButton />
+            </div>
 
             <div className="contact-socials">
               <a className="social-link" href={profile.socials.linkedin} target="_blank" rel="noreferrer">

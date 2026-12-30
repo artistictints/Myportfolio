@@ -1,0 +1,279 @@
+/* =========================================
+   Recruiter quick scan — factual at-a-glance strip
+   ========================================= */
+.quickscan {
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0 36px;
+}
+.quickscan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.quickscan-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent-light);
+}
+.quickscan-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok-dot);
+  box-shadow: 0 0 0 4px var(--ok-bg);
+  flex-shrink: 0;
+}
+.quickscan-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--chip-bg);
+  border: 1px solid var(--surface-border);
+  color: var(--white-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+.quickscan-print:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border-strong);
+  color: var(--accent-light);
+  transform: translateY(-1px);
+}
+
+.quickscan-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.quickscan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
+}
+.quickscan-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border-strong);
+  background: var(--surface-hover);
+}
+.quickscan-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+.quickscan-value {
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--white);
+}
+.quickscan-accent {
+  color: var(--accent-light);
+}
+.quickscan-sub {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--white-dim);
+  margin-top: auto;
+}
+.quickscan-card-contact {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+.quickscan-email {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--white);
+  overflow-wrap: anywhere;
+  transition: color var(--transition);
+}
+.quickscan-email:hover {
+  color: var(--accent-light);
+}
+
+/* One-click copy email */
+.copy-email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--chip-bg);
+  border: 1px solid var(--surface-border);
+  color: var(--accent-light);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  align-self: flex-start;
+  margin-top: 2px;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+.copy-email:hover {
+  background: var(--accent-bg-hover);
+  border-color: var(--accent-border-strong);
+  transform: translateY(-1px);
+}
+.copy-email.is-copied {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+.copy-email-compact {
+  margin-top: auto;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .quickscan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .quickscan { padding: 22px 0 28px; }
+  .quickscan-grid { grid-template-columns: 1fr; gap: 10px; }
+  .quickscan-card { padding: 16px 18px; }
+}
+
+/* =========================================
+   Print / Save as PDF — clean one-pager for recruiters
+   ========================================= */
+@media print {
+  @page { margin: 13mm; }
+
+  :root, [data-theme="light"], [data-theme="dark"] {
+    --ink: #ffffff;
+    --white: #102630;
+    --white-muted: #27414b;
+    --white-dim: #4a626c;
+    --accent-light: #086b7d;
+    --pop: #d95b43;
+    --pop-soft: #b53b25;
+    --surface: #ffffff;
+    --surface-hover: #ffffff;
+    --chip-bg: #f1f6f8;
+    --meta-bg: #f6f9fa;
+    --surface-border: #d7e3e7;
+    --surface-border-hover: #b7cbd1;
+    --line: #dde7ea;
+    --hero-bg: #ffffff;
+    --beyond-bg: #ffffff;
+    --footer-bg: #ffffff;
+    --panel-bg: #f7fbfc;
+    --art-stage-bg: #ffffff;
+    --contact-card-bg: #ffffff;
+    --card-shadow: none;
+    --portrait-shadow: none;
+    --nav-shadow: none;
+  }
+
+  html, body, .app, .section, .hero, .quickscan, .site-footer {
+    background: #ffffff !important;
+    color: #102630 !important;
+  }
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .site-header,
+  .hero-scroll,
+  .hero-orb,
+  .beyond-glow,
+  .quickscan-print,
+  .copy-email,
+  .project-filters,
+  .project-toggle-label,
+  .project-toggle-icon,
+  .contact-right,
+  .back-to-top,
+  .footer-big-word {
+    display: none !important;
+  }
+
+  .hero,
+  .section,
+  .quickscan,
+  .site-footer {
+    min-height: 0 !important;
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+  }
+  .hero { padding-top: 24px !important; }
+  .hero-grid,
+  .quickscan-grid,
+  .beyond-grid,
+  .contact-grid,
+  .experience-grid,
+  .skills-layout {
+    gap: 14px;
+  }
+  .hero-name { font-size: 3rem !important; }
+  .hero-portrait-frame { padding: 0; border: 1px solid #d7e3e7; }
+  .hero-portrait-tag { background: #ffffff !important; }
+
+  .section-heading .accent,
+  .footer-cta-heading .accent,
+  .hero-name-line-muted {
+    background: none !important;
+    -webkit-text-fill-color: #086b7d !important;
+    color: #086b7d !important;
+  }
+  .btn-primary, .project-filter.is-active, .skill-tab.is-active .skill-tab-index, .project-toggle-icon.is-open {
+    background: #e6f8fa !important;
+    border: 1px solid #086b7d !important;
+    color: #042026 !important;
+  }
+
+  .project-body {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .project-card,
+  .timeline-card,
+  .skill-panel,
+  .project-meta-card,
+  .beyond-frame-inner,
+  .quickscan-card,
+  .beyond-color-tile {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .project-meta-card { position: static !important; }
+  .project-repo-link::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    font-weight: 400;
+    color: #4a626c;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quickscan-card,
+  .quickscan-print,
+  .copy-email,
+  .project-filter {
+    transition: none !important;
+  }
+}

@@ -109,12 +109,32 @@ function CategoryIcon({ tag = '', size = 13 }) {
   return <svg {...common}><circle cx="12" cy="12" r="7" stroke="currentColor" strokeWidth="1.4"/><path d="M12 9v6M9 12h6" stroke="currentColor" strokeWidth="1.4"/></svg>
 }
 
+const FILTERS = [
+  { id: 'all', label: 'All', match: () => true },
+  {
+    id: 'ai-software',
+    label: 'AI & Software',
+    match: (p) => p.kind !== 'Professional Experience' && /artificial intelligence|full-stack|development/i.test(p.tag),
+  },
+  {
+    id: 'engineering',
+    label: 'Engineering',
+    match: (p) => p.kind !== 'Professional Experience' && /automotive|robotics|cae|mechanical/i.test(p.tag),
+  },
+  { id: 'experience', label: 'Experience', match: (p) => p.kind === 'Professional Experience' },
+]
+
 export default function Projects() {
   const ref = useRef(null)
   useReveal(ref)
   const [openId, setOpenId] = useState('artistic-tints')
+  const [filter, setFilter] = useState('all')
 
   const toggle = (id) => setOpenId((cur) => (cur === id ? null : id))
+  const activeFilter = FILTERS.find((f) => f.id === filter) || FILTERS[0]
+  const visible = projects
+    .map((project, index) => ({ project, index }))
+    .filter(({ project }) => activeFilter.match(project))
 
   return (
     <section className="section projects" id="projects" ref={ref} aria-label="Projects and professional experience">
@@ -140,8 +160,26 @@ export default function Projects() {
           </div>
         </div>
 
+        <div className="project-filters" role="group" aria-label="Filter projects by area">
+          {FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              className={`project-filter ${filter === f.id ? 'is-active' : ''}`}
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
+            >
+              <span>{f.label}</span>
+              <span className="project-filter-count">{projects.filter(f.match).length}</span>
+            </button>
+          ))}
+          <span className="project-filter-status" aria-live="polite">
+            Showing {visible.length} of {projects.length}
+          </span>
+        </div>
+
         <div className="projects-list">
-          {projects.map((project, index) => {
+          {visible.map(({ project, index }) => {
             const isOpen = openId === project.id
             return (
               <article
