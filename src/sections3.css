@@ -670,22 +670,6 @@
   font-size: 13px;
   color: var(--white-dim);
 }
-.footer-copy-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-.footer-mark {
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--accent-light);
-  font-size: 13px;
-}
-.footer-made {
-  font-size: 13px;
-  color: var(--white-dim);
-}
-
 .footer-big-word {
   position: absolute;
   left: -2vw;

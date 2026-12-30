@@ -76,10 +76,6 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p className="footer-copy">© {year} {profile.name}. All rights reserved.</p>
-          <p className="footer-copy footer-copy-right">
-            <span className="footer-mark" aria-hidden="true">&lt;M /&gt;</span>
-            <span className="footer-made">Built with React</span>
-          </p>
         </div>
       </div>
 
