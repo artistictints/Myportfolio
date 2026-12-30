@@ -255,9 +255,22 @@
   .project-meta-card,
   .beyond-frame-inner,
   .quickscan-card,
-  .beyond-color-tile {
+  .tints-canvas,
+  .tints-swatch,
+  .tints-readout,
+  .beyond-palette {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+  .tints-hint,
+  .tints-readout-status {
+    display: none !important;
+  }
+  .tints-highlight,
+  .tints-swatch-dab,
+  .tints-paint {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .project-meta-card { position: static !important; }
   .project-repo-link::after {
@@ -273,7 +286,11 @@
   .quickscan-card,
   .quickscan-print,
   .copy-email,
-  .project-filter {
+  .project-filter,
+  .tints-swatch,
+  .tints-swatch-dab,
+  .tints-highlight,
+  .tints-paint {
     transition: none !important;
   }
 }

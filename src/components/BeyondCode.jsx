@@ -1,17 +1,47 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { beyondCode } from '../data/portfolio'
 import { useReveal } from './useReveal'
 
 const COLOR_STORY = [
-  { name: 'Coral Pop', hex: '#FF8F7A', note: 'Warmth', bg: '#FF8F7A' },
-  { name: 'Mint Studio', hex: '#A8D8B9', note: 'Freshness', bg: '#A8D8B9' },
-  { name: 'Cyan Tide', hex: '#7BE3EE', note: 'Calm', bg: '#7BE3EE' },
-  { name: 'Lavender Ink', hex: '#C7A6E8', note: 'Play', bg: '#C7A6E8' },
+  { name: 'Coral Pop', hex: '#FF8F7A', note: 'Warmth', bg: '#FF8F7A', ink: '#3b120b' },
+  { name: 'Mint Studio', hex: '#A8D8B9', note: 'Freshness', bg: '#A8D8B9', ink: '#0b2d1b' },
+  { name: 'Cyan Tide', hex: '#7BE3EE', note: 'Calm', bg: '#7BE3EE', ink: '#052f38' },
+  { name: 'Lavender Ink', hex: '#C7A6E8', note: 'Play', bg: '#C7A6E8', ink: '#241036' },
 ]
 
 export default function BeyondCode() {
   const ref = useRef(null)
+  const timer = useRef(null)
+  const [active, setActive] = useState(0)
+  const [copied, setCopied] = useState(false)
   useReveal(ref)
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const pickTint = async (index) => {
+    setActive(index)
+    try {
+      const hex = COLOR_STORY[index].hex
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(hex)
+      } else {
+        const ta = document.createElement('textarea')
+        ta.value = hex
+        ta.style.cssText = 'position:fixed;left:-9999px;opacity:0'
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        ta.remove()
+      }
+      setCopied(true)
+      clearTimeout(timer.current)
+      timer.current = setTimeout(() => setCopied(false), 1800)
+    } catch {
+      // Preview still works even if clipboard access is blocked.
+    }
+  }
+
+  const current = COLOR_STORY[active]
 
   return (
     <section className="section beyond" id="beyond" ref={ref} aria-label="Art meets engineering">
@@ -19,37 +49,94 @@ export default function BeyondCode() {
       <div className="wrap beyond-grid">
         <div className="beyond-visual reveal">
           <div className="beyond-frame">
-            <div className="beyond-frame-inner beyond-art-stage">
-              <div className="beyond-art-intro">
-                <p className="beyond-showcase-kicker">Artistic Tints · Art Studio</p>
-                <h3 className="beyond-showcase-title">Color, craft<br />&amp; patience.</h3>
-                <p className="beyond-showcase-text">
-                  A little paint, a little patience, and a lot of heart — that&apos;s where my
-                  creative side lives.
-                </p>
+            <div
+              className="beyond-frame-inner tints-studio"
+              style={{ '--tint': current.bg, '--tint-ink': current.ink }}
+            >
+              <div className="tints-canvas">
+                <span className="tints-paint tints-paint-one" aria-hidden="true" />
+                <span className="tints-paint tints-paint-two" aria-hidden="true" />
+                <span className="tints-paint tints-paint-three" aria-hidden="true" />
+                <span className="tints-canvas-grid" aria-hidden="true" />
+
+                <div className="tints-canvas-top">
+                  <p className="beyond-showcase-kicker">Artistic Tints · Art Studio</p>
+                  <span className="tints-hint" aria-hidden="true">
+                    <span className="tints-hint-dot" />
+                    tap a tint
+                  </span>
+                </div>
+
+                <div className="tints-canvas-center">
+                  <h3 className="beyond-showcase-title">
+                    Color, <span className="tints-highlight">craft</span>
+                    <br />&amp; patience.
+                  </h3>
+                  <p className="beyond-showcase-text">
+                    A little paint, a little patience, and a lot of heart — that&apos;s where my
+                    creative side lives.
+                  </p>
+                  <svg className="tints-brush" viewBox="0 0 260 22" fill="none" aria-hidden="true">
+                    <path
+                      d="M5 15C48 5 98 20 150 10C188 3 224 12 255 6"
+                      stroke="var(--tint)"
+                      strokeWidth="7"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </div>
+
+                <span className="tints-seal" aria-hidden="true">
+                  made by
+                  <br />
+                  <strong>hand</strong>
+                </span>
               </div>
 
-              <div className="beyond-color-board" aria-label="Signature color palette">
-                {COLOR_STORY.map((c) => (
-                  <div className="beyond-color-tile" key={c.name}>
-                    <span className="beyond-color-chip" style={{ background: c.bg }} aria-hidden="true" />
-                    <div className="beyond-color-meta">
-                      <span className="beyond-color-name">{c.name}</span>
-                      <span className="beyond-color-hex">{c.hex}</span>
-                    </div>
-                    <span className="beyond-color-note">{c.note}</span>
-                  </div>
+              <div
+                className="tints-swatches"
+                role="group"
+                aria-label="Signature color palette — select a tint to preview and copy its hex code"
+              >
+                {COLOR_STORY.map((c, i) => (
+                  <button
+                    key={c.name}
+                    type="button"
+                    className={`tints-swatch ${active === i ? 'is-active' : ''}`}
+                    style={{ '--swatch': c.bg, '--swatch-ink': c.ink }}
+                    aria-pressed={active === i}
+                    onClick={() => pickTint(i)}
+                    title={`Preview and copy ${c.hex}`}
+                  >
+                    <span className="tints-swatch-dab" aria-hidden="true">
+                      <span className="tints-swatch-drip" />
+                    </span>
+                    <span className="tints-swatch-meta">
+                      <span className="tints-swatch-name">{c.name}</span>
+                      <span className="tints-swatch-hex">{c.hex}</span>
+                    </span>
+                    <span className="tints-swatch-note">{c.note}</span>
+                  </button>
                 ))}
+              </div>
+
+              <div className="tints-readout" aria-live="polite">
+                <span className="tints-readout-dot" style={{ background: current.bg }} aria-hidden="true" />
+                <span className="tints-readout-text">
+                  <strong>{current.name}</strong> · {current.hex} · {current.note}
+                </span>
+                <span className={`tints-readout-status ${copied ? 'is-copied' : ''}`}>
+                  {copied ? 'Copied hex!' : 'Tap to copy hex'}
+                </span>
               </div>
 
               <div className="beyond-art-details">
                 <div className="beyond-palette">
                   <div className="beyond-swatches" aria-hidden="true">
-                    <span className="swatch" style={{ background: '#FF8F7A' }} />
+                    {COLOR_STORY.map((c) => (
+                      <span className="swatch" key={c.name} style={{ background: c.bg }} />
+                    ))}
                     <span className="swatch" style={{ background: '#F2C57C' }} />
-                    <span className="swatch" style={{ background: '#7BE3EE' }} />
-                    <span className="swatch" style={{ background: '#A8D8B9' }} />
-                    <span className="swatch" style={{ background: '#C7A6E8' }} />
                   </div>
                   <p className="beyond-palette-note">Handmade. Personal. Made with patience.</p>
                 </div>
