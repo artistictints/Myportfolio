@@ -586,17 +586,54 @@
 
 @media (max-width: 980px) {
   .hero { min-height: auto; padding-top: 118px; padding-bottom: 72px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
-  .hero-visual { justify-self: start; width: min(100%, 340px); }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(18px, 3vw, 36px);
+  }
+  .hero-visual { justify-self: end; width: min(100%, 240px); }
+  .hero-name { font-size: clamp(2.6rem, 5.6vw, 4.4rem); }
+  .hero-intro { font-size: 15.5px; line-height: 1.75; }
   .hero-scroll { display: none; }
 }
 @media (max-width: 640px) {
   .hero { padding-top: 108px; }
-  .hero-name { font-size: clamp(2.8rem, 14vw, 4.2rem); }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    gap: 0 14px;
+    align-items: start;
+  }
+  .hero-copy { display: contents; }
+  .hero-location { grid-column: 1 / -1; margin-bottom: 20px; }
+  .hero-eyebrow { grid-column: 1; }
+  .hero-name {
+    grid-column: 1;
+    font-size: clamp(2.15rem, 10vw, 3rem);
+    margin-bottom: 18px;
+  }
+  .hero-visual {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    justify-self: end;
+    align-self: start;
+    width: 112px;
+  }
+  .hero-role,
+  .hero-intro,
+  .hero-cta,
+  .hero-current {
+    grid-column: 1 / -1;
+  }
   .hero-intro { font-size: 16px; line-height: 1.8; }
-  .hero-visual { justify-self: center; width: min(100%, 250px); }
-  .hero-portrait-frame { border-radius: 22px; padding: 8px; }
-  .hero-portrait { border-radius: 16px; }
-  .hero-portrait-tag { font-size: 11px; padding: 8px 12px; bottom: 14px; }
+  .hero-portrait-frame { border-radius: 18px; padding: 6px; }
+  .hero-portrait { border-radius: 13px; }
+  .hero-portrait-tag {
+    bottom: 8px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+    border-radius: 50%;
+  }
   .hero-role-pill { font-size: 13px; padding: 7px 14px; }
 }
