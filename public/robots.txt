@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://artistictints.github.io/Myportfolio/sitemap.xml
