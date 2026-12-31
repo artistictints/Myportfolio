@@ -26,89 +26,76 @@ export default function BeyondCode() {
               className="beyond-frame-inner tints-studio"
               style={{ '--tint': current.bg, '--tint-ink': current.ink }}
             >
-              <div className="tints-canvas">
-                <span className="tints-paint tints-paint-one" aria-hidden="true" />
-                <span className="tints-paint tints-paint-two" aria-hidden="true" />
-                <span className="tints-paint tints-paint-three" aria-hidden="true" />
-                <span className="tints-canvas-grid" aria-hidden="true" />
-
-                <div className="tints-canvas-top">
-                  <p className="beyond-showcase-kicker">Artistic Tints · Art Studio</p>
-                  <span className="tints-hint" aria-hidden="true">
-                    <span className="tints-hint-dot" />
-                    tap a tint
-                  </span>
-                </div>
-
-                <div className="tints-canvas-center">
-                  <h3 className="beyond-showcase-title">
-                    Color, <span className="tints-highlight">craft</span>
-                    <br />&amp; patience.
-                  </h3>
+              <div className="tints-board">
+                <article className="tints-pin tints-pin-cover">
+                  <span className="pin-tack" aria-hidden="true" />
+                  <div className="tints-pin-art">
+                    <span className="tints-paint tints-paint-one" aria-hidden="true" />
+                    <span className="tints-paint tints-paint-two" aria-hidden="true" />
+                    <p className="beyond-showcase-kicker">Artistic Tints · Art Studio</p>
+                    <h3 className="beyond-showcase-title">
+                      Color, <span className="tints-highlight">craft</span>
+                      <br />&amp; patience.
+                    </h3>
+                    <svg className="tints-brush" viewBox="0 0 260 22" fill="none" aria-hidden="true">
+                      <path
+                        d="M5 15C48 5 98 20 150 10C188 3 224 12 255 6"
+                        stroke="var(--tint)"
+                        strokeWidth="7"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </div>
                   <p className="beyond-showcase-text">
                     A little paint, a little patience, and a lot of heart — that&apos;s where my
                     creative side lives.
                   </p>
-                  <svg className="tints-brush" viewBox="0 0 260 22" fill="none" aria-hidden="true">
-                    <path
-                      d="M5 15C48 5 98 20 150 10C188 3 224 12 255 6"
-                      stroke="var(--tint)"
-                      strokeWidth="7"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                </article>
+
+                <div
+                  className="tints-pin-grid"
+                  role="group"
+                  aria-label="Signature color palette — select a tint to pin it to the board"
+                >
+                  {COLOR_STORY.map((c, i) => (
+                    <button
+                      key={c.name}
+                      type="button"
+                      className={`tints-pin tints-pin-tint tints-tilt-${i} ${active === i ? 'is-active' : ''}`}
+                      style={{ '--swatch': c.bg, '--swatch-ink': c.ink }}
+                      aria-pressed={active === i}
+                      onClick={() => setActive(i)}
+                      title={`Pin ${c.name}`}
+                    >
+                      <span className="pin-tack pin-tack-small" aria-hidden="true" />
+                      <span className="tints-swatch-dab" aria-hidden="true">
+                        <span className="tints-swatch-drip" />
+                      </span>
+                      <span className="tints-swatch-meta">
+                        <span className="tints-swatch-name">{c.name}</span>
+                        <span className="tints-swatch-note">{c.note}</span>
+                      </span>
+                    </button>
+                  ))}
                 </div>
 
-                <span className="tints-seal" aria-hidden="true">
-                  made by
-                  <br />
-                  <strong>hand</strong>
-                </span>
-              </div>
+                <div className="tints-readout" aria-live="polite">
+                  <span className="tints-readout-dot" style={{ background: current.bg }} aria-hidden="true" />
+                  <span className="tints-readout-text">
+                    <strong>{current.name}</strong> · {current.note}
+                  </span>
+                </div>
 
-              <div
-                className="tints-swatches"
-                role="group"
-                aria-label="Signature color palette — select a tint to preview it"
-              >
-                {COLOR_STORY.map((c, i) => (
-                  <button
-                    key={c.name}
-                    type="button"
-                    className={`tints-swatch ${active === i ? 'is-active' : ''}`}
-                    style={{ '--swatch': c.bg, '--swatch-ink': c.ink }}
-                    aria-pressed={active === i}
-                    onClick={() => setActive(i)}
-                    title={`Preview ${c.name}`}
-                  >
-                    <span className="tints-swatch-dab" aria-hidden="true">
-                      <span className="tints-swatch-drip" />
-                    </span>
-                    <span className="tints-swatch-meta">
-                      <span className="tints-swatch-name">{c.name}</span>
-                    </span>
-                    <span className="tints-swatch-note">{c.note}</span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="tints-readout" aria-live="polite">
-                <span className="tints-readout-dot" style={{ background: current.bg }} aria-hidden="true" />
-                <span className="tints-readout-text">
-                  <strong>{current.name}</strong> · {current.note}
-                </span>
-              </div>
-
-              <div className="beyond-art-details">
-                <div className="beyond-palette">
+                <article className="tints-pin tints-pin-note">
+                  <span className="washi-tape" aria-hidden="true" />
+                  <p className="tints-note-quote">Handmade. Personal. Made with patience.</p>
                   <div className="beyond-swatches" aria-hidden="true">
                     {COLOR_STORY.map((c) => (
                       <span className="swatch" key={c.name} style={{ background: c.bg }} />
                     ))}
                     <span className="swatch" style={{ background: '#F2C57C' }} />
                   </div>
-                  <p className="beyond-palette-note">Handmade. Personal. Made with patience.</p>
-                </div>
+                </article>
               </div>
             </div>
             <div className="beyond-frame-caption">

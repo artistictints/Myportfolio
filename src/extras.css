@@ -255,16 +255,17 @@
   .project-meta-card,
   .beyond-frame-inner,
   .quickscan-card,
-  .tints-canvas,
-  .tints-swatch,
-  .tints-readout,
-  .beyond-palette {
+  .tints-pin,
+  .tints-readout {
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .tints-hint {
+  .pin-tack,
+  .washi-tape {
     display: none !important;
   }
+  .tints-pin,
+  .tints-pin-art,
   .tints-highlight,
   .tints-swatch-dab,
   .tints-paint {
@@ -286,7 +287,7 @@
   .quickscan-print,
   .copy-email,
   .project-filter,
-  .tints-swatch,
+  .tints-pin,
   .tints-swatch-dab,
   .tints-highlight,
   .tints-paint {
