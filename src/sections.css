@@ -81,7 +81,7 @@
 }
 .skill-tab.is-active .skill-tab-index {
   background: var(--grad-btn);
-  color: #042026;
+  color: var(--btn-ink);
 }
 .skill-tab.is-active .skill-tab-count {
   color: var(--accent-light);

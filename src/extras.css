@@ -66,10 +66,13 @@
   border: 1px solid var(--surface-border);
   transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
 }
+.quickscan-card:nth-child(1) { background: linear-gradient(155deg, var(--pastel-pink), var(--surface)); }
+.quickscan-card:nth-child(2) { background: linear-gradient(155deg, var(--pastel-blue), var(--surface)); }
+.quickscan-card:nth-child(3) { background: linear-gradient(155deg, var(--pastel-lavender), var(--surface)); }
+.quickscan-card:nth-child(4) { background: linear-gradient(155deg, var(--pastel-mint), var(--surface)); }
 .quickscan-card:hover {
   transform: translateY(-3px);
   border-color: var(--accent-border-strong);
-  background: var(--surface-hover);
 }
 .quickscan-kicker {
   font-size: 11px;
@@ -163,33 +166,39 @@
 
   :root, [data-theme="light"], [data-theme="dark"] {
     --ink: #ffffff;
-    --white: #102630;
-    --white-muted: #27414b;
-    --white-dim: #4a626c;
-    --accent-light: #086b7d;
-    --pop: #d95b43;
-    --pop-soft: #b53b25;
+    --white: #3a2440;
+    --white-muted: #594562;
+    --white-dim: #6e5a76;
+    --accent-light: #9b4c86;
+    --pop: #efa3b6;
+    --pop-soft: #a84566;
+    --btn-ink: #3a2440;
     --surface: #ffffff;
     --surface-hover: #ffffff;
-    --chip-bg: #f1f6f8;
-    --meta-bg: #f6f9fa;
-    --surface-border: #d7e3e7;
-    --surface-border-hover: #b7cbd1;
-    --line: #dde7ea;
+    --chip-bg: #fbf1f7;
+    --meta-bg: #fbf6fa;
+    --surface-border: #ecd8e6;
+    --surface-border-hover: #d9bdd0;
+    --line: #f0e2eb;
     --hero-bg: #ffffff;
     --beyond-bg: #ffffff;
     --footer-bg: #ffffff;
-    --panel-bg: #f7fbfc;
+    --panel-bg: #fdf9fc;
     --art-stage-bg: #ffffff;
     --contact-card-bg: #ffffff;
     --card-shadow: none;
     --portrait-shadow: none;
     --nav-shadow: none;
+    --sparkle-opacity: 0;
+    --pastel-pink: transparent;
+    --pastel-blue: transparent;
+    --pastel-lavender: transparent;
+    --pastel-mint: transparent;
   }
 
   html, body, .app, .section, .hero, .quickscan, .site-footer {
     background: #ffffff !important;
-    color: #102630 !important;
+    color: #3a2440 !important;
   }
   * {
     box-shadow: none !important;
@@ -199,6 +208,9 @@
   .site-header,
   .hero-scroll,
   .hero-orb,
+  .hero-visual::before,
+  .hero-visual::after,
+  .hero::after,
   .beyond-glow,
   .quickscan-print,
   .copy-email,
@@ -236,13 +248,13 @@
   .footer-cta-heading .accent,
   .hero-name-line-muted {
     background: none !important;
-    -webkit-text-fill-color: #086b7d !important;
-    color: #086b7d !important;
+    -webkit-text-fill-color: #9b4c86 !important;
+    color: #9b4c86 !important;
   }
   .btn-primary, .project-filter.is-active, .skill-tab.is-active .skill-tab-index, .project-toggle-icon.is-open {
-    background: #e6f8fa !important;
-    border: 1px solid #086b7d !important;
-    color: #042026 !important;
+    background: #fceaf3 !important;
+    border: 1px solid #9b4c86 !important;
+    color: #3a2440 !important;
   }
 
   .project-body {

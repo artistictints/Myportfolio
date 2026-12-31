@@ -48,8 +48,8 @@
 .project-filter.is-active {
   background: var(--grad-btn);
   border-color: transparent;
-  color: #042026;
-  box-shadow: 0 6px 18px rgba(56, 207, 220, 0.18);
+  color: var(--btn-ink);
+  box-shadow: 0 6px 18px rgba(199, 107, 160, 0.2);
 }
 .project-filter-count {
   display: inline-flex;
@@ -69,7 +69,7 @@
 .project-filter.is-active .project-filter-count {
   background: rgba(4, 32, 38, 0.12);
   border-color: transparent;
-  color: #042026;
+  color: var(--btn-ink);
 }
 .project-filter-status {
   margin-left: auto;
@@ -284,7 +284,7 @@
   transform: rotate(45deg);
   background: var(--grad-btn);
   border-color: transparent;
-  color: #042026;
+  color: var(--btn-ink);
 }
 
 /* Expanded body */
