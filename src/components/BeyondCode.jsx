@@ -3,10 +3,10 @@ import { beyondCode } from '../data/portfolio'
 import { useReveal } from './useReveal'
 
 const COLOR_STORY = [
-  { name: 'Coral Pop', note: 'Warmth', bg: '#FF8F7A', ink: '#3b120b' },
-  { name: 'Mint Studio', note: 'Freshness', bg: '#A8D8B9', ink: '#0b2d1b' },
-  { name: 'Cyan Tide', note: 'Calm', bg: '#7BE3EE', ink: '#052f38' },
-  { name: 'Lavender Ink', note: 'Play', bg: '#C7A6E8', ink: '#241036' },
+  { name: 'Warm Sand', note: 'Warmth', bg: '#D2BEA2', ink: '#3A090C' },
+  { name: 'Oat Paper', note: 'Light', bg: '#F5EADB', ink: '#3A090C' },
+  { name: 'Rosewood', note: 'Depth', bg: '#7A3B3C', ink: '#F5EADB' },
+  { name: 'Burgundy Ink', note: 'Root', bg: '#3A090C', ink: '#F5EADB' },
 ]
 
 export default function BeyondCode() {
@@ -93,7 +93,7 @@ export default function BeyondCode() {
                     {COLOR_STORY.map((c) => (
                       <span className="swatch" key={c.name} style={{ background: c.bg }} />
                     ))}
-                    <span className="swatch" style={{ background: '#F2C57C' }} />
+                    <span className="swatch" style={{ background: '#5A1418' }} />
                   </div>
                 </article>
               </div>

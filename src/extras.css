@@ -66,10 +66,10 @@
   border: 1px solid var(--surface-border);
   transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
 }
-.quickscan-card:nth-child(1) { background: linear-gradient(155deg, var(--pastel-pink), var(--surface)); }
-.quickscan-card:nth-child(2) { background: linear-gradient(155deg, var(--pastel-blue), var(--surface)); }
-.quickscan-card:nth-child(3) { background: linear-gradient(155deg, var(--pastel-lavender), var(--surface)); }
-.quickscan-card:nth-child(4) { background: linear-gradient(155deg, var(--pastel-mint), var(--surface)); }
+.quickscan-card:nth-child(1) { background: var(--tint-card-1); }
+.quickscan-card:nth-child(2) { background: var(--tint-card-2); }
+.quickscan-card:nth-child(3) { background: var(--tint-card-3); }
+.quickscan-card:nth-child(4) { background: var(--tint-card-4); }
 .quickscan-card:hover {
   transform: translateY(-3px);
   border-color: var(--accent-border-strong);
@@ -166,39 +166,49 @@
 
   :root, [data-theme="light"], [data-theme="dark"] {
     --ink: #ffffff;
-    --white: #3a2440;
-    --white-muted: #594562;
-    --white-dim: #6e5a76;
-    --accent-light: #9b4c86;
-    --pop: #efa3b6;
-    --pop-soft: #a84566;
-    --btn-ink: #3a2440;
+    --white: #3a090c;
+    --white-muted: #5c3233;
+    --white-dim: #754c4c;
+    --accent-light: #6b2a2c;
+    --pop: #b8a186;
+    --pop-soft: #6b2a2c;
+    --btn-ink: #f8f2e9;
     --surface: #ffffff;
     --surface-hover: #ffffff;
-    --chip-bg: #fbf1f7;
-    --meta-bg: #fbf6fa;
-    --surface-border: #ecd8e6;
-    --surface-border-hover: #d9bdd0;
-    --line: #f0e2eb;
+    --chip-bg: #f5ecdf;
+    --meta-bg: #f8f2e9;
+    --surface-border: #d2bea2;
+    --surface-border-hover: #b8a186;
+    --line: #e5d6c3;
     --hero-bg: #ffffff;
     --beyond-bg: #ffffff;
     --footer-bg: #ffffff;
-    --panel-bg: #fdf9fc;
+    --panel-bg: #ffffff;
     --art-stage-bg: #ffffff;
     --contact-card-bg: #ffffff;
     --card-shadow: none;
     --portrait-shadow: none;
     --nav-shadow: none;
-    --sparkle-opacity: 0;
-    --pastel-pink: transparent;
-    --pastel-blue: transparent;
-    --pastel-lavender: transparent;
-    --pastel-mint: transparent;
+    --star-cross-color: transparent;
+    --tint-card-1: #ffffff;
+    --tint-card-2: #f8f2e9;
+    --tint-card-3: #ffffff;
+    --tint-card-4: #f8f2e9;
   }
 
   html, body, .app, .section, .hero, .quickscan, .site-footer {
     background: #ffffff !important;
-    color: #3a2440 !important;
+    color: #3a090c !important;
+  }
+  .site-footer {
+    --white: #3a090c;
+    --white-muted: #5c3233;
+    --white-dim: #754c4c;
+    --accent-light: #6b2a2c;
+    --accent-bg: #f5ecdf;
+    --chip-bg: #f5ecdf;
+    --pop-soft: #6b2a2c;
+    --surface-border: #d2bea2;
   }
   * {
     box-shadow: none !important;
@@ -211,6 +221,8 @@
   .hero-visual::before,
   .hero-visual::after,
   .hero::after,
+  .hero-portrait-frame::before,
+  .contact-right::before,
   .beyond-glow,
   .quickscan-print,
   .copy-email,
@@ -241,20 +253,21 @@
     gap: 14px;
   }
   .hero-name { font-size: 3rem !important; }
-  .hero-portrait-frame { padding: 0; border: 1px solid #d7e3e7; }
+  .hero-portrait-frame { padding: 0; border: 1px solid #d2bea2; }
+  .hero-portrait-frame::before { display: none !important; }
   .hero-portrait-tag { background: #ffffff !important; }
 
   .section-heading .accent,
   .footer-cta-heading .accent,
   .hero-name-line-muted {
     background: none !important;
-    -webkit-text-fill-color: #9b4c86 !important;
-    color: #9b4c86 !important;
+    -webkit-text-fill-color: #6b2a2c !important;
+    color: #6b2a2c !important;
   }
   .btn-primary, .project-filter.is-active, .skill-tab.is-active .skill-tab-index, .project-toggle-icon.is-open {
-    background: #fceaf3 !important;
-    border: 1px solid #9b4c86 !important;
-    color: #3a2440 !important;
+    background: #efe4d4 !important;
+    border: 1px solid #3a090c !important;
+    color: #3a090c !important;
   }
 
   .project-body {
@@ -289,7 +302,7 @@
     content: " (" attr(href) ")";
     font-size: 8pt;
     font-weight: 400;
-    color: #4a626c;
+    color: #754c4c;
     overflow-wrap: anywhere;
   }
 }

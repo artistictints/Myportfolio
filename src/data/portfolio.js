@@ -93,7 +93,7 @@ export const projects = [
     ],
     github: null,
     live: null,
-    accent: "#6FD3E8",
+    accent: "#D2BEA2",
   },
   {
     id: "artistic-tints",
@@ -124,7 +124,7 @@ export const projects = [
     ],
     github: null,
     live: null,
-    accent: "#1688B5",
+    accent: "#7A3B3C",
   },
   {
     id: "team-euros",
@@ -151,7 +151,7 @@ export const projects = [
     imageAlt: "Team Euros Racing mBaja ATV",
     github: null,
     live: null,
-    accent: "#9FD9A0",
+    accent: "#B8A186",
   },
   {
     id: "water-bottle-robot",
@@ -174,7 +174,7 @@ export const projects = [
     imageAlt: "Water bottle carrying robot",
     github: null,
     live: null,
-    accent: "#F2C57C",
+    accent: "#E6D5BE",
   },
   {
     id: "toyota-experience",
@@ -202,7 +202,7 @@ export const projects = [
     imageAlt: "Toyota Kirloskar Motors manufacturing experience",
     github: null,
     live: null,
-    accent: "#D9A7A0",
+    accent: "#5A1418",
   },
 ];
 
