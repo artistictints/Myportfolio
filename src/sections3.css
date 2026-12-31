@@ -397,13 +397,6 @@
   font-weight: 700;
   color: var(--white);
 }
-.tints-swatch-hex {
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--white-dim);
-  font-variant-numeric: tabular-nums;
-}
 .tints-swatch-note {
   margin-left: auto;
   align-self: flex-start;
@@ -438,15 +431,6 @@
 .tints-readout-text strong {
   color: var(--white);
   font-weight: 700;
-}
-.tints-readout-status {
-  margin-left: auto;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--white-dim);
-}
-.tints-readout-status.is-copied {
-  color: var(--ok-ink);
 }
 
 .beyond-art-details {
@@ -575,7 +559,6 @@
   .tints-swatch-name { font-size: 12.5px; white-space: nowrap; }
   .tints-swatch-dab { width: 34px; height: 34px; }
   .tints-swatch-note { display: none; }
-  .tints-readout-status { margin-left: 0; width: 100%; }
   .beyond-highlights { grid-template-columns: 1fr; }
   .beyond-palette-note { font-size: 12.5px; }
 }

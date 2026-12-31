@@ -1,45 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { beyondCode } from '../data/portfolio'
 import { useReveal } from './useReveal'
 
 const COLOR_STORY = [
-  { name: 'Coral Pop', hex: '#FF8F7A', note: 'Warmth', bg: '#FF8F7A', ink: '#3b120b' },
-  { name: 'Mint Studio', hex: '#A8D8B9', note: 'Freshness', bg: '#A8D8B9', ink: '#0b2d1b' },
-  { name: 'Cyan Tide', hex: '#7BE3EE', note: 'Calm', bg: '#7BE3EE', ink: '#052f38' },
-  { name: 'Lavender Ink', hex: '#C7A6E8', note: 'Play', bg: '#C7A6E8', ink: '#241036' },
+  { name: 'Coral Pop', note: 'Warmth', bg: '#FF8F7A', ink: '#3b120b' },
+  { name: 'Mint Studio', note: 'Freshness', bg: '#A8D8B9', ink: '#0b2d1b' },
+  { name: 'Cyan Tide', note: 'Calm', bg: '#7BE3EE', ink: '#052f38' },
+  { name: 'Lavender Ink', note: 'Play', bg: '#C7A6E8', ink: '#241036' },
 ]
 
 export default function BeyondCode() {
   const ref = useRef(null)
-  const timer = useRef(null)
   const [active, setActive] = useState(0)
-  const [copied, setCopied] = useState(false)
   useReveal(ref)
-
-  useEffect(() => () => clearTimeout(timer.current), [])
-
-  const pickTint = async (index) => {
-    setActive(index)
-    try {
-      const hex = COLOR_STORY[index].hex
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(hex)
-      } else {
-        const ta = document.createElement('textarea')
-        ta.value = hex
-        ta.style.cssText = 'position:fixed;left:-9999px;opacity:0'
-        document.body.appendChild(ta)
-        ta.select()
-        document.execCommand('copy')
-        ta.remove()
-      }
-      setCopied(true)
-      clearTimeout(timer.current)
-      timer.current = setTimeout(() => setCopied(false), 1800)
-    } catch {
-      // Preview still works even if clipboard access is blocked.
-    }
-  }
 
   const current = COLOR_STORY[active]
 
@@ -96,7 +69,7 @@ export default function BeyondCode() {
               <div
                 className="tints-swatches"
                 role="group"
-                aria-label="Signature color palette — select a tint to preview and copy its hex code"
+                aria-label="Signature color palette — select a tint to preview it"
               >
                 {COLOR_STORY.map((c, i) => (
                   <button
@@ -105,15 +78,14 @@ export default function BeyondCode() {
                     className={`tints-swatch ${active === i ? 'is-active' : ''}`}
                     style={{ '--swatch': c.bg, '--swatch-ink': c.ink }}
                     aria-pressed={active === i}
-                    onClick={() => pickTint(i)}
-                    title={`Preview and copy ${c.hex}`}
+                    onClick={() => setActive(i)}
+                    title={`Preview ${c.name}`}
                   >
                     <span className="tints-swatch-dab" aria-hidden="true">
                       <span className="tints-swatch-drip" />
                     </span>
                     <span className="tints-swatch-meta">
                       <span className="tints-swatch-name">{c.name}</span>
-                      <span className="tints-swatch-hex">{c.hex}</span>
                     </span>
                     <span className="tints-swatch-note">{c.note}</span>
                   </button>
@@ -123,10 +95,7 @@ export default function BeyondCode() {
               <div className="tints-readout" aria-live="polite">
                 <span className="tints-readout-dot" style={{ background: current.bg }} aria-hidden="true" />
                 <span className="tints-readout-text">
-                  <strong>{current.name}</strong> · {current.hex} · {current.note}
-                </span>
-                <span className={`tints-readout-status ${copied ? 'is-copied' : ''}`}>
-                  {copied ? 'Copied hex!' : 'Tap to copy hex'}
+                  <strong>{current.name}</strong> · {current.note}
                 </span>
               </div>
 

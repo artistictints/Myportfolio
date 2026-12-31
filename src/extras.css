@@ -262,8 +262,7 @@
     break-inside: avoid;
     page-break-inside: avoid;
   }
-  .tints-hint,
-  .tints-readout-status {
+  .tints-hint {
     display: none !important;
   }
   .tints-highlight,
