@@ -13,7 +13,7 @@ function ProjectMedia({ project }) {
   return (
     <div
       className="project-media project-media-placeholder"
-      style={{ '--card-accent': project.accent || '#D2BEA2' }}
+      style={{ '--card-accent': project.accent || '#245484' }}
       role="img"
       aria-label={project.imageAlt}
     >

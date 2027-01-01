@@ -21,7 +21,7 @@ export default function Nav() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#F8F2E9' : '#2A070A')
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#F1F5FA' : '#10253D')
     try {
       window.localStorage.setItem(THEME_KEY, theme)
     } catch {

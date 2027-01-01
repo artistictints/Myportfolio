@@ -3,10 +3,10 @@ import { beyondCode } from '../data/portfolio'
 import { useReveal } from './useReveal'
 
 const COLOR_STORY = [
-  { name: 'Warm Sand', note: 'Warmth', bg: '#D2BEA2', ink: '#3A090C' },
-  { name: 'Oat Paper', note: 'Light', bg: '#F5EADB', ink: '#3A090C' },
-  { name: 'Rosewood', note: 'Depth', bg: '#7A3B3C', ink: '#F5EADB' },
-  { name: 'Burgundy Ink', note: 'Root', bg: '#3A090C', ink: '#F5EADB' },
+  { name: 'Maroon Ink', note: 'Depth', bg: '#5A1426', ink: '#F1F5FA' },
+  { name: 'Rosewood', note: 'Warmth', bg: '#A85B72', ink: '#2B0B15' },
+  { name: 'Deep Blue', note: 'Calm', bg: '#245484', ink: '#F1F5FA' },
+  { name: 'Powder Blue', note: 'Light', bg: '#A8C8E8', ink: '#163657' },
 ]
 
 export default function BeyondCode() {
@@ -18,7 +18,6 @@ export default function BeyondCode() {
 
   return (
     <section className="section beyond" id="beyond" ref={ref} aria-label="Art meets engineering">
-      <div className="beyond-glow" aria-hidden="true" />
       <div className="wrap beyond-grid">
         <div className="beyond-visual reveal">
           <div className="beyond-frame">
@@ -93,7 +92,7 @@ export default function BeyondCode() {
                     {COLOR_STORY.map((c) => (
                       <span className="swatch" key={c.name} style={{ background: c.bg }} />
                     ))}
-                    <span className="swatch" style={{ background: '#5A1418' }} />
+                    <span className="swatch" style={{ background: '#163657' }} />
                   </div>
                 </article>
               </div>
