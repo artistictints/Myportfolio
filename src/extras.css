@@ -166,20 +166,20 @@
 
   :root, [data-theme="light"], [data-theme="dark"] {
     --ink: #ffffff;
-    --white: #163657;
-    --white-muted: #2d4b6b;
-    --white-dim: #4d6784;
-    --accent-light: #5a1426;
-    --pop: #245484;
-    --pop-soft: #5a1426;
-    --btn-ink: #f1f5fa;
+    --white: #16273c;
+    --white-muted: #3c5068;
+    --white-dim: #5f7185;
+    --accent-light: #8c3a52;
+    --pop: #29446a;
+    --pop-soft: #8c3a52;
+    --btn-ink: #f7f5f1;
     --surface: #ffffff;
     --surface-hover: #ffffff;
-    --chip-bg: #e4edf7;
-    --meta-bg: #f1f5fa;
-    --surface-border: #b8cde2;
-    --surface-border-hover: #8ab4dc;
-    --line: #dce8f5;
+    --chip-bg: #eaeef4;
+    --meta-bg: #f7f5f1;
+    --surface-border: #ccd5e0;
+    --surface-border-hover: #9ab8d4;
+    --line: #e0e5ec;
     --hero-bg: #ffffff;
     --beyond-bg: #ffffff;
     --footer-bg: #ffffff;
@@ -189,24 +189,24 @@
     --portrait-shadow: none;
     --nav-shadow: none;
     --tint-card-1: #ffffff;
-    --tint-card-2: #e4edf7;
+    --tint-card-2: #eaeef4;
     --tint-card-3: #ffffff;
-    --tint-card-4: #e4edf7;
+    --tint-card-4: #eaeef4;
   }
 
   html, body, .app, .section, .hero, .quickscan, .site-footer {
     background: #ffffff !important;
-    color: #163657 !important;
+    color: #16273c !important;
   }
   .site-footer {
-    --white: #163657;
-    --white-muted: #2d4b6b;
-    --white-dim: #4d6784;
-    --accent-light: #5a1426;
-    --accent-bg: #e4edf7;
-    --chip-bg: #e4edf7;
-    --pop-soft: #5a1426;
-    --surface-border: #b8cde2;
+    --white: #16273c;
+    --white-muted: #3c5068;
+    --white-dim: #5f7185;
+    --accent-light: #8c3a52;
+    --accent-bg: #eaeef4;
+    --chip-bg: #eaeef4;
+    --pop-soft: #8c3a52;
+    --surface-border: #ccd5e0;
   }
   * {
     box-shadow: none !important;
@@ -246,20 +246,20 @@
     gap: 14px;
   }
   .hero-name { font-size: 3rem !important; }
-  .hero-portrait-frame { padding: 0; border: 1px solid #b8cde2; }
+  .hero-portrait-frame { padding: 0; border: 1px solid #ccd5e0; }
   .hero-portrait-tag { background: #ffffff !important; }
 
   .section-heading .accent,
   .footer-cta-heading .accent,
   .hero-name-line-muted {
     background: none !important;
-    -webkit-text-fill-color: #5a1426 !important;
-    color: #5a1426 !important;
+    -webkit-text-fill-color: #8c3a52 !important;
+    color: #8c3a52 !important;
   }
   .btn-primary, .project-filter.is-active, .skill-tab.is-active .skill-tab-index, .project-toggle-icon.is-open {
-    background: #e4edf7 !important;
-    border: 1px solid #5a1426 !important;
-    color: #163657 !important;
+    background: #eaeef4 !important;
+    border: 1px solid #16273c !important;
+    color: #16273c !important;
   }
 
   .project-body {
@@ -294,7 +294,7 @@
     content: " (" attr(href) ")";
     font-size: 8pt;
     font-weight: 400;
-    color: #4d6784;
+    color: #5f7185;
     overflow-wrap: anywhere;
   }
 }

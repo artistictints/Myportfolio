@@ -199,7 +199,7 @@
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 [data-theme="light"] .tints-pin {
-  box-shadow: 0 12px 28px rgba(22, 54, 87, 0.1);
+  box-shadow: 0 12px 28px rgba(22, 39, 60, 0.09);
 }
 .pin-tack {
   position: absolute;
@@ -209,9 +209,9 @@
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: var(--maroon);
-  border: 2px solid var(--blue-soft);
-  box-shadow: 0 3px 6px rgba(90, 20, 38, 0.28);
+  background: var(--wine);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 3px 6px rgba(22, 39, 60, 0.24);
   z-index: 3;
   pointer-events: none;
 }
@@ -263,7 +263,7 @@
   left: -42px;
   width: 185px;
   height: 155px;
-  background: var(--blue);
+  background: var(--navy-mid);
   border-radius: 42% 58% 46% 54% / 58% 40% 60% 42%;
   transform: rotate(-14deg);
   opacity: 0.24;
@@ -330,7 +330,7 @@
   box-shadow: 0 0 0 1px var(--swatch), 0 14px 30px rgba(0, 0, 0, 0.2);
 }
 [data-theme="light"] .tints-pin-tint.is-active {
-  box-shadow: 0 0 0 1px var(--swatch), 0 14px 28px rgba(22, 54, 87, 0.1);
+  box-shadow: 0 0 0 1px var(--swatch), 0 14px 28px rgba(22, 39, 60, 0.09);
 }
 .tints-swatch-dab {
   position: relative;
@@ -339,7 +339,7 @@
   height: 52px;
   background: var(--swatch);
   border-radius: 56% 44% 62% 38% / 46% 56% 44% 54%;
-  box-shadow: inset -4px -5px 8px rgba(22, 54, 87, 0.14), inset 3px 3px 6px rgba(255, 255, 255, 0.28);
+  box-shadow: inset -4px -5px 8px rgba(22, 39, 60, 0.12), inset 3px 3px 6px rgba(255, 255, 255, 0.28);
   transform: rotate(-7deg);
   transition: transform var(--transition);
 }
@@ -422,13 +422,13 @@
   width: 76px;
   height: 18px;
   border-radius: 2px;
-  background: var(--blue);
+  background: var(--navy-mid);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 2px 6px rgba(22, 54, 87, 0.14);
+  box-shadow: 0 2px 6px rgba(22, 39, 60, 0.14);
   pointer-events: none;
 }
 [data-theme="light"] .washi-tape {
-  background: var(--maroon);
+  background: var(--wine);
   border-color: rgba(255, 255, 255, 0.2);
 }
 .tints-note-quote {
@@ -464,10 +464,10 @@
   width: 22px;
   height: 2px;
   border-radius: 2px;
-  background: var(--blue);
+  background: var(--wine);
 }
 [data-theme="dark"] .beyond-frame-line {
-  background: var(--blue-soft);
+  background: var(--wine-soft);
 }
 
 .beyond-lead {

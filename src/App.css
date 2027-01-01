@@ -90,7 +90,7 @@
   border-radius: 12px;
   background: var(--grad-btn);
   border: 1px solid var(--surface-border);
-  box-shadow: 0 4px 10px rgba(90, 20, 38, 0.14);
+  box-shadow: 0 4px 10px rgba(22, 39, 60, 0.14);
   color: var(--btn-ink);
   font-family: var(--font-display);
   font-weight: 800;
@@ -100,7 +100,7 @@
 }
 .wordmark:hover .wordmark-mark {
   transform: rotate(-6deg) scale(1.05);
-  box-shadow: 0 8px 16px rgba(90, 20, 38, 0.22);
+  box-shadow: 0 8px 16px rgba(22, 39, 60, 0.22);
 }
 .wordmark-name {
   font-family: var(--font-display);
@@ -152,7 +152,7 @@
 }
 .nav-resume:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(90, 20, 38, 0.22);
+  box-shadow: 0 8px 18px rgba(22, 39, 60, 0.22);
 }
 
 .theme-toggle {
@@ -486,24 +486,24 @@
   z-index: -1;
   inset: 12px -12px 14px 18px;
   border-radius: 26px;
-  background: var(--maroon);
+  background: #472333;
   border: 1px solid rgba(255, 255, 255, 0.14);
   transform: rotate(3deg);
 }
 [data-theme="light"] .hero-visual::before {
-  background: #dce8f5;
-  border-color: rgba(36, 84, 132, 0.2);
+  background: #e6e9ee;
+  border-color: rgba(22, 39, 60, 0.16);
 }
 .hero-portrait-frame {
   position: relative;
   padding: 10px;
   border-radius: 26px;
   background: var(--portrait-frame-bg);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: var(--portrait-shadow);
 }
 [data-theme="light"] .hero-portrait-frame {
-  border-color: rgba(36, 84, 132, 0.28);
+  border-color: rgba(22, 39, 60, 0.16);
 }
 .hero-portrait {
   position: relative;
